@@ -101,7 +101,7 @@ async function resolveTrack(videoId) {
     return cached.data;
   }
 
-  const url = `https://www.youtube.com/watch?v=${videoId}`;
+  const url = 'https://www.youtube.com/watch?v=' + videoId;
   const args = [...getBaseYtDlpArgs(), '--no-playlist', '--dump-single-json', '--skip-download', url];
   const info = JSON.parse(await runYtDlp(args));
 
@@ -109,7 +109,7 @@ async function resolveTrack(videoId) {
     videoId,
     title: info.track || info.title || 'Unknown Title',
     artist: info.artist || info.uploader || info.channel || 'Unknown Artist',
-    thumbnail: info.thumbnail || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+    thumbnail: info.thumbnail || 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg',
     duration: Number(info.duration) || 0
   };
 
@@ -118,7 +118,7 @@ async function resolveTrack(videoId) {
 }
 
 async function resolvePlaylist(listId) {
-  const url = `https://www.youtube.com/playlist?list=${encodeURIComponent(listId)}`;
+  const url = 'https://www.youtube.com/playlist?list=' + encodeURIComponent(listId);
   const args = [
     ...getBaseYtDlpArgs(),
     '--flat-playlist',
@@ -136,7 +136,7 @@ async function resolvePlaylist(listId) {
       videoId: e.id,
       title: e.title || 'Unknown Title',
       artist: e.uploader || e.channel || info.uploader || 'YouTube Music',
-      thumbnail: (e.thumbnails && e.thumbnails[0] && e.thumbnails[0].url) || `https://i.ytimg.com/vi/${e.id}/hqdefault.jpg`,
+      thumbnail: (e.thumbnails && e.thumbnails[0] && e.thumbnails[0].url) || 'https://i.ytimg.com/vi/' + e.id + '/hqdefault.jpg',
       duration: Number(e.duration) || 0
     }));
 }
@@ -147,7 +147,7 @@ async function getAudioStreamUrl(videoId, forceRefresh = false) {
     if (cached && cached.expiresAt > Date.now()) return cached.url;
   }
 
-  const url = `https://www.youtube.com/watch?v=${videoId}`;
+  const url = 'https://www.youtube.com/watch?v=' + videoId;
   const args = [
     ...getBaseYtDlpArgs(),
     '--no-playlist',
@@ -458,6 +458,6 @@ io.on('connection', (socket) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`eomusic server running on http://localhost:${PORT}`);
+  console.log('eomusic server running on http://localhost:' + PORT);
 });
 ```
