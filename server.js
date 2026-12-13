@@ -1,3 +1,4 @@
+```javascript
 require('dotenv').config();
 
 const express = require('express');
@@ -21,10 +22,9 @@ const app = express();
 app.use(cors({ origin: corsOrigins }));
 app.use(express.json());
 
-const frontendDir = path.resolve(__dirname, '../frontend');
-if (fs.existsSync(frontendDir)) {
-  app.use(express.static(frontendDir));
-}
+app.use(express.static(__dirname));
+app.use('/assets', express.static(__dirname));
+app.use('/icons', express.static(__dirname));
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -460,3 +460,4 @@ io.on('connection', (socket) => {
 server.listen(PORT, () => {
   console.log(`eomusic server running on http://localhost:${PORT}`);
 });
+```
