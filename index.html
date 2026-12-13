@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#cbe6ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>eomusic — listening party</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Glossy 3D-style SVG decorative stickers -->
+  <svg class="sticker-bg st-1" width="34" height="34" viewBox="0 0 36 36">
+    <defs>
+      <linearGradient id="starPink" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffe3ee"/>
+        <stop offset="100%" stop-color="#ff8fb8"/>
+      </linearGradient>
+    </defs>
+    <path d="M18 3l4.2 8.8 9.6 1.3-7 6.8 1.7 9.6-8.5-4.6-8.5 4.6 1.7-9.6-7-6.8 9.6-1.3z" fill="url(#starPink)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+  </svg>
+
+  <svg class="sticker-bg st-2" width="30" height="30" viewBox="0 0 36 36">
+    <defs>
+      <linearGradient id="starButter" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fffbe0"/>
+        <stop offset="100%" stop-color="#ffe066"/>
+      </linearGradient>
+    </defs>
+    <path d="M18 3l4.2 8.8 9.6 1.3-7 6.8 1.7 9.6-8.5-4.6-8.5 4.6 1.7-9.6-7-6.8 9.6-1.3z" fill="url(#starButter)" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+  </svg>
+
+  <svg class="sticker-bg st-3" width="34" height="34" viewBox="0 0 36 36">
+    <defs>
+      <linearGradient id="noteGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#d6f5ff"/>
+        <stop offset="100%" stop-color="#7ec8ff"/>
+      </linearGradient>
+    </defs>
+    <path d="M14 25V9l14-3v15" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 25V9l14-3v15" fill="none" stroke="url(#noteGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="26" r="4.5" fill="#b8f57a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="24" cy="22" r="4.5" fill="#ffb8d2" stroke="#ffffff" stroke-width="2"/>
+  </svg>
+
+  <div class="app-shell">
+    <div class="app-content">
+      <!-- LOBBY VIEW -->
+      <main id="lobbyView" class="view active">
+        <div class="lobby-topbar">
+          <button id="openTutorLobbyBtn" class="btn-chip gloss-butter" type="button" title="Tutorial Cara Pakai">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            tutor
+          </button>
+        </div>
+
+        <div class="collage-wrap">
+          <div class="collage-backing"></div>
+          <div class="scrap-card">
+            <div class="brand-row">
+              <div class="brand-pill gloss-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                <span data-wording="brandName">eomusic</span>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 36 36"><path d="M18 3l4.2 8.8 9.6 1.3-7 6.8 1.7 9.6-8.5-4.6-8.5 4.6 1.7-9.6-7-6.8 9.6-1.3z" fill="#ffe066" stroke="#ffffff" stroke-width="2"/></svg>
+            </div>
+            <h1 data-wording="lobbyTitle">dengerin bareng sirkel ♡</h1>
+            <p class="subtitle" data-wording="lobbySubtitle">bikin room khusus pakai PIN, tempel link playlist atau lagu YT Music, tetap muter walau layar HP dikunci.</p>
+
+            <form id="joinForm" class="stack-form">
+              <label class="field">
+                <span>nama kamu</span>
+                <input id="nameInput" type="text" maxlength="24" placeholder="misal: raka" required />
+              </label>
+
+              <label class="field">
+                <span>kode room</span>
+                <div class="room-input-row">
+                  <input id="roomInput" type="text" maxlength="24" placeholder="misal: BESTIE42" required />
+                  <button type="button" id="randomRoomBtn" class="btn-sm-pill gloss-butter">acak</button>
+                </div>
+              </label>
+
+              <label class="field">
+                <span>PIN room khusus (opsional)</span>
+                <input id="pinInput" type="password" maxlength="12" placeholder="kosongin kalau room terbuka" />
+              </label>
+
+              <div class="field">
+                <span>kontrol player (untuk pembuat room)</span>
+                <div class="toggle-row">
+                  <button type="button" id="modeAllBtn" class="mode-pill gloss-lime">semua boleh atur</button>
+                  <button type="button" id="modeHostBtn" class="mode-pill gloss-white">khusus host</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-lg gloss-pink" data-wording="joinBtnText">masuk room ehehe. ♡</button>
+            </form>
+          </div>
+        </div>
+      </main>
+
+      <!-- ROOM VIEW -->
+      <main id="roomView" class="view">
+        <header class="top-bar">
+          <div class="room-info">
+            <span class="room-badge gloss-butter">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="roomCodeDisplay">----</span>
+            </span>
+            <button id="copyLinkBtn" class="btn-chip gloss-white" type="button">salin link</button>
+          </div>
+
+          <div class="right-actions">
+            <button id="listenersBtn" class="btn-chip listeners-pill gloss-lime" type="button">
+              <span class="dot-live"></span>
+              <span id="listenerCount">1</span> online
+            </button>
+            <button id="openTutorBtn" class="btn-tutor gloss-butter" type="button" title="Cara Pakai Web" aria-label="Cara Pakai Web">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div id="listenersPanel" class="listeners-panel hidden">
+          <div class="panel-title">yang lagi dengerin</div>
+          <ul id="listenersList"></ul>
+        </div>
+
+        <!-- NOW PLAYING -->
+        <section class="player-collage">
+          <div class="player-backing"></div>
+          <div class="player-card">
+            <div class="cover-stage">
+              <div class="cover-wrap">
+                <img id="coverImg" src="/icons/icon-512.png" alt="Album Cover" />
+              </div>
+              <div class="tape-label" data-wording="nowPlayingTag">now playing ♪</div>
+              <div class="badge-3d">
+                <img src="/assets/cat-badge.jpg" alt="kucing imut" />
+              </div>
+            </div>
+
+            <div class="track-meta">
+              <h2 id="trackTitle">pilih lagu dulu</h2>
+              <p id="trackArtist">tempel link playlist / lagu di bawah</p>
+              <span id="trackAddedBy" class="added-badge gloss-pink hidden"></span>
+            </div>
+
+            <div class="progress-wrap">
+              <input id="seekSlider" type="range" min="0" max="100" value="0" step="1" disabled />
+              <div class="time-row">
+                <span id="currentTimeLabel">0:00</span>
+                <span id="durationLabel">0:00</span>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <button id="syncBtn" class="btn-icon gloss-blue" type="button" title="Sinkronkan ulang">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+              </button>
+              <button id="playPauseBtn" class="btn-play gloss-pink" type="button" disabled aria-label="Play atau Pause">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <button id="nextBtn" class="btn-icon gloss-butter" type="button" disabled title="Lagu berikutnya">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PASTE PLAYLIST / LINK -->
+        <section class="add-track-section">
+          <form id="addTrackForm" class="paste-form">
+            <input
+              id="ytUrlInput"
+              type="url"
+              placeholder="tempel link playlist / lagu YT Music..."
+              autocomplete="off"
+              required
+            />
+            <button id="addTrackBtn" class="gloss-pink" type="submit" data-wording="addBtnText">tambah</button>
+          </form>
+          <div class="quick-demo-row">
+            <span class="helper-note" data-wording="pasteHelper">support link lagu &amp; playlist langsung</span>
+          </div>
+        </section>
+
+        <!-- QUEUE -->
+        <section class="queue-section">
+          <div class="queue-header">
+            <h3>
+              <span data-wording="queueTitle">antrean berikutnya</span>
+              <svg width="16" height="16" viewBox="0 0 36 36"><path d="M18 3l4.2 8.8 9.6 1.3-7 6.8 1.7 9.6-8.5-4.6-8.5 4.6 1.7-9.6-7-6.8 9.6-1.3z" fill="#ffe066" stroke="#ffffff" stroke-width="2"/></svg>
+            </h3>
+            <span id="queueCountBadge" class="count-pill gloss-white">0</span>
+          </div>
+          <ul id="queueList" class="queue-list">
+            <li class="queue-empty">antrean masih kosong nih ♡</li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- FOOTER WITH HIDDEN DEVELOPER MODE TRIGGER -->
+      <footer class="app-footer">
+        <span data-wording="brandName">eomusic</span>
+        <span>• listening party</span>
+        <button id="openDevModeBtn" class="dev-trigger" type="button" title="Developer Mode" aria-label="Developer Mode">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#687389"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+        </button>
+      </footer>
+    </div>
+
+    <!-- AUDIO UNLOCK MODAL -->
+    <div id="audioUnlockOverlay" class="modal-backdrop hidden">
+      <div class="modal-card" style="text-align:center;">
+        <div style="margin-bottom:10px;">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ff7eab" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </div>
+        <h2 style="font-family:'Fredoka',sans-serif;margin:0 0 8px;">siap dengerin bareng?</h2>
+        <p style="margin:0 0 20px;color:var(--muted);font-size:0.86rem;line-height:1.5;">tap tombol di bawah biar izin audio HP kebuka &amp; lagu tetap jalan pas layar dikunci.</p>
+        <button id="unlockAudioBtn" class="btn-lg gloss-pink" type="button">gabung &amp; nyalain audio ♡</button>
+      </div>
+    </div>
+
+    <!-- TUTORIAL MODAL -->
+    <div id="tutorModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>
+            <span data-wording="tutorTitle">sefruit tutoriaal</span>
+            <svg width="18" height="18" viewBox="0 0 36 36"><path d="M18 3l4.2 8.8 9.6 1.3-7 6.8 1.7 9.6-8.5-4.6-8.5 4.6 1.7-9.6-7-6.8 9.6-1.3z" fill="#ffe066" stroke="#ffffff" stroke-width="2"/></svg>
+          </h2>
+          <button id="closeTutorBtn" class="btn-close gloss-white" type="button">✕</button>
+        </div>
+        <div class="tutor-steps">
+          <div class="tutor-step q-tone-0">
+            <div class="queue-num">1</div>
+            <span data-wording="tutorStep1">bikin room khusus &amp; set PIN kalau cuma mau buat sirkel kamu aja.</span>
+          </div>
+          <div class="tutor-step q-tone-1">
+            <div class="queue-num">2</div>
+            <span data-wording="tutorStep2">klik gabung &amp; nyalain audio biar lagu tetap muter pas layar HP dikunci.</span>
+          </div>
+          <div class="tutor-step q-tone-2">
+            <div class="queue-num">3</div>
+            <span data-wording="tutorStep3">tempel link lagu atau link playlist YT Music langsung ke kolom hijau.</span>
+          </div>
+          <div class="tutor-step q-tone-3">
+            <div class="queue-num">4</div>
+            <span data-wording="tutorStep4">and you're ready! tinggal dengerin bareng deh ehehe. ♡</span>
+          </div>
+        </div>
+        <button id="okTutorBtn" class="btn-lg gloss-pink" type="button">okee ngerti! ♡</button>
+      </div>
+    </div>
+
+    <!-- DEVELOPER MODE DASHBOARD MODAL -->
+    <div id="devModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff7eab"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+            developer mode
+          </h2>
+          <button id="closeDevBtn" class="btn-close gloss-white" type="button">✕</button>
+        </div>
+
+        <div class="dev-section-label">branding &amp; wording</div>
+        <div class="stack-form" style="gap:10px;">
+          <label class="field">
+            <span>nama web</span>
+            <input id="devBrandName" type="text" />
+          </label>
+          <label class="field">
+            <span>judul lobby</span>
+            <input id="devLobbyTitle" type="text" />
+          </label>
+          <label class="field">
+            <span>subjudul lobby</span>
+            <textarea id="devLobbySubtitle" rows="2"></textarea>
+          </label>
+          <label class="field">
+            <span>teks tombol masuk</span>
+            <input id="devJoinBtn" type="text" />
+          </label>
+          <label class="field">
+            <span>placeholder tempel link</span>
+            <input id="devPlaceholder" type="text" />
+          </label>
+          <label class="field">
+            <span>judul antrean</span>
+            <input id="devQueueTitle" type="text" />
+          </label>
+        </div>
+
+        <div class="dev-section-label">isi tutorial (4 langkah)</div>
+        <div class="stack-form" style="gap:8px;">
+          <label class="field">
+            <span>judul tutorial</span>
+            <input id="devTutorTitle" type="text" />
+          </label>
+          <input id="devTutor1" type="text" placeholder="langkah 1" />
+          <input id="devTutor2" type="text" placeholder="langkah 2" />
+          <input id="devTutor3" type="text" placeholder="langkah 3" />
+          <input id="devTutor4" type="text" placeholder="langkah 4" />
+        </div>
+
+        <div class="dev-section-label">warna tema</div>
+        <div class="color-grid">
+          <label class="color-box">
+            <span>sky top</span>
+            <input id="devBgTop" type="color" />
+          </label>
+          <label class="color-box">
+            <span>butter</span>
+            <input id="devButter" type="color" />
+          </label>
+          <label class="color-box">
+            <span>pink</span>
+            <input id="devPink" type="color" />
+          </label>
+        </div>
+
+        <div class="dev-actions">
+          <button id="devSaveDraftBtn" class="btn-dev gloss-butter" type="button">Save Draft</button>
+          <button id="devPreviewBtn" class="btn-dev gloss-blue" type="button">Live Preview</button>
+          <button id="devPublishBtn" class="btn-dev gloss-pink full-btn" type="button">Publish Changes</button>
+          <button id="devResetBtn" class="btn-dev gloss-white full-btn" type="button">Reset Default</button>
+        </div>
+      </div>
+    </div>
+
+    <audio id="audioPlayer" preload="auto" playsinline></audio>
+    <div id="toast" class="toast gloss-butter hidden"></div>
+  </div>
+
+  <script src="/config.js"></script>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
